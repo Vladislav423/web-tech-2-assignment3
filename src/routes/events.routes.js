@@ -20,4 +20,9 @@ router
     .delete(eventsController.deleteEvent)
     .all(methodNotAllowed(['GET', 'PUT', 'PATCH', 'DELETE']));
 
+router
+    .route('/:id/weather')
+    .get(eventsController.getEventWeather)
+    .all(methodNotAllowed(['GET']));
+
 module.exports = router;

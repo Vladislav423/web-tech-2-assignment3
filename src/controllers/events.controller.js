@@ -1,5 +1,6 @@
 const eventsModel = require('../models/events.model');
 const registrationsModel = require('../models/registrations.model');
+const weatherService = require('../services/weather.service');
 
 function getInfo(req, res) {
     res.status(200).json({
@@ -18,7 +19,8 @@ function getInfo(req, res) {
             'DELETE /api/events/:id',
             'GET /api/events/:id/registrations',
             'POST /api/events/:id/registrations',
-            'DELETE /api/events/:id/registrations/:registrationId'
+            'DELETE /api/events/:id/registrations/:registrationId',
+            'GET /api/events/:id/weather'
         ]
     });
 }
@@ -108,6 +110,23 @@ async function deleteEvent(req, res) {
     return res.status(204).end();
 }
 
+async function getEventWeather(req, res) {
+    const event = await eventsModel.findById(req.params.id);
+
+    if (!event) {
+        return res.status(404).json({
+            error: {
+                status: 404,
+                message: 'Event not found'
+            }
+        });
+    }
+
+    const weather = await weatherService.getWeatherForEvent(event);
+
+    return res.status(200).json({ data: weather });
+}
+
 module.exports = {
     getInfo,
     getAllEvents,
@@ -115,5 +134,6 @@ module.exports = {
     createEvent,
     replaceEvent,
     updateEvent,
-    deleteEvent
+    deleteEvent,
+    getEventWeather
 };
