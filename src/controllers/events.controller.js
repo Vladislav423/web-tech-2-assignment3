@@ -1,4 +1,5 @@
 const eventsModel = require('../models/events.model');
+const registrationsModel = require('../models/registrations.model');
 
 function getInfo(req, res) {
     res.status(200).json({
@@ -14,7 +15,10 @@ function getInfo(req, res) {
             'POST /api/events',
             'PUT /api/events/:id',
             'PATCH /api/events/:id',
-            'DELETE /api/events/:id'
+            'DELETE /api/events/:id',
+            'GET /api/events/:id/registrations',
+            'POST /api/events/:id/registrations',
+            'DELETE /api/events/:id/registrations/:registrationId'
         ]
     });
 }
@@ -40,7 +44,14 @@ async function getEventById(req, res) {
         });
     }
 
-    return res.status(200).json({ data: event });
+    const registrations = await registrationsModel.findByEventId(event.id);
+
+    return res.status(200).json({
+        data: {
+            ...event,
+            registrations
+        }
+    });
 }
 
 async function createEvent(req, res) {

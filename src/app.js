@@ -5,6 +5,7 @@ const methodNotAllowed = require('./middleware/methodNotAllowed');
 const notFound = require('./middleware/notFound');
 const errorHandler = require('./middleware/errorHandler');
 const eventsRoutes = require('./routes/events.routes');
+const registrationsRoutes = require('./routes/registrations.routes');
 const { getInfo } = require('./controllers/events.controller');
 
 const app = express();
@@ -18,6 +19,7 @@ app
     .get(getInfo)
     .all(methodNotAllowed(['GET']));
 
+app.use('/api/events/:id/registrations', registrationsRoutes);
 app.use('/api/events', eventsRoutes);
 
 app.use(notFound);
